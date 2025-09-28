@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETEC Digital Library - Free Career-Aligned Resources</title>
+    <meta name="description" content="Free career-aligned educational resources for Ghanaian students, parents & schools. Weekly/term packs for JHS students aligned to GES curriculum.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background-color: #f7fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><pattern id="books" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="2" height="15" x="2" y="2" fill="rgba(255,255,255,0.1)"/><rect width="2" height="12" x="6" y="4" fill="rgba(255,255,255,0.08)"/><rect width="2" height="18" x="10" y="1" fill="rgba(255,255,255,0.06)"/></pattern></defs><rect width="100" height="20" fill="url(%23books)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #e53e3e;
+            color: white;
+            box-shadow: 0 4px 6px rgba(229, 62, 62, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(229, 62, 62, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .features {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d3748;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #e53e3e;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+        
+        .feature-card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .resources-preview {
+            padding: 4rem 0;
+            background: #2d3748;
+            color: white;
+        }
+        
+        .resources-preview h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .resources-preview .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+        
+        .resource-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .category-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease;
+        }
+        
+        .category-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .impact {
+            padding: 4rem 0;
+            background: #f7fafc;
+        }
+        
+        .impact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d3748;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #e53e3e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .mission-statement {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-top: 3rem;
+        }
+        
+        .mission-statement h3 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+        
+        .mission-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #e53e3e;
+            margin: 2rem 0;
+            border-left: 4px solid #e53e3e;
+            padding-left: 1rem;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .download-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .download-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .download-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .download-card ul {
+            list-style: none;
+            margin: 1rem 0;
+            text-align: left;
+        }
+        
+        .download-card li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .download-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #68d391;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #e53e3e;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin: 0.5rem 0;
+        }
+        
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #2d3748;
+            text-align: center;
+            color: #a0aec0;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .features h2,
+            .resources-preview h2,
+            .impact h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">RETEC</div>
+                <div class="tagline">Digital Library</div>
+                <div class="hero-description">
+                    Free Career-Aligned Resources for Parents, Students & Schools<br>
+                    Weekly/term packs for JHS students<br>
+                    Printable books aligned to GES curriculum<br>
+                    Step-by-step support for home learning
+                </div>
+                <div class="cta-buttons">
+                    <a href="#resources" class="btn btn-primary">Browse Resources</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Everything You Need for Career-Integrated Learning</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>GES Curriculum Aligned</h3>
+                    <p>All resources perfectly aligned with Ghana Education Service curriculum standards while adding career exploration elements.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Home Learning Ready</h3>
+                    <p>Designed for parents and students to use independently with clear instructions and step-by-step guidance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Weekly & Term Packs</h3>
+                    <p>Organized learning modules that fit perfectly into your school calendar and home learning schedule.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Initiative Building</h3>
+                    <p>Every activity develops problem-solving skills and helps students take ownership of their future direction.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Completely Free</h3>
+                    <p>Quality educational resources accessible to every Ghanaian family, regardless of economic circumstances.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖨️</div>
+                    <h3>Print & Use</h3>
+                    <p>Download, print, and start learning immediately. No special equipment or technology required.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources-preview" id="resources">
+        <div class="container">
+            <h2>Available Resources</h2>
+            <p class="subtitle">Career exploration materials across multiple fields</p>
+            <div class="resource-categories">
+                <div class="category-card">
+                    <div class="category-icon">🔧</div>
+                    <h3>Engineering & Technical</h3>
+                    <p>Problem-solving, design thinking, and building skills integrated with core subjects</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🏢</div>
+                    <h3>Business & Finance</h3>
+                    <p>Entrepreneurship, economics, and financial literacy through practical activities</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3>Arts & Media</h3>
+                    <p>Creative expression, storytelling, and visual communication skills</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🏥</div>
+                    <h3>Healthcare</h3>
+                    <p>Medical sciences, public health, and caring professions exploration</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">⚖️</div>
+                    <h3>Law & Governance</h3>
+                    <p>Civic responsibility, legal thinking, and public service understanding</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🛡️</div>
+                    <h3>Security Services</h3>
+                    <p>Modern security, technology, and community protection concepts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact" id="about">
+        <div class="container">
+            <h2>Our Mission</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">53%</div>
+                    <div class="stat-label">Students want government jobs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7%</div>
+                    <div class="stat-label">Consider STEM careers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0%</div>
+                    <div class="stat-label">Finish school with clear direction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Can develop initiative</div>
+                </div>
+            </div>
+            
+            <div class="mission-statement">
+                <h3>Every Student Should Finish School With Direction</h3>
+                <p>Ghana needs young people who don't just seek jobs - but create opportunities. Our resources help students discover what problems they want to solve and develop the initiative to pursue meaningful work.</p>
+                <div class="mission-quote">
+                    "I want to live a life where I solve _______ because _______"
+                </div>
+                <p>Every RETEC student should be able to complete this sentence with confidence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="download-section">
+        <div class="container">
+            <h2>Start Using RETEC Resources Today</h2>
+            <p>Choose the learning pack that matches your needs</p>
+            <div class="download-grid">
+                <div class="download-card">
+                    <h3>🏠 For Parents</h3>
+                    <ul>
+                        <li>Home learning guides</li>
+                        <li>Parent conversation starters</li>
+                        <li>Career exploration activities</li>
+                        <li>Progress tracking sheets</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Download Parent Pack</a>
+                </div>
+                <div class="download-card">
+                    <h3>👨‍🎓 For Students</h3>
+                    <ul>
+                        <li>Interactive workbooks</li>
+                        <li>Problem-solving exercises</li>
+                        <li>Career discovery journals</li>
+                        <li>Project-based learning</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Download Student Pack</a>
+                </div>
+                <div class="download-card">
+                    <h3>🏫 For Schools</h3>
+                    <ul>
+                        <li>Teacher implementation guides</li>
+                        <li>Classroom activity sets</li>
+                        <li>Assessment frameworks</li>
+                        <li>Curriculum integration support</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Download School Pack</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>RETEC Digital Library</h4>
+                    <p>Developing initiative in young Ghanaians through career-integrated education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Engineering & Technical</a></li>
+                        <li><a href="#">Business & Finance</a></li>
+                        <li><a href="#">Arts & Media</a></li>
+                        <li><a href="#">Healthcare</a></li>
+                        <li><a href="#">Law & Governance</a></li>
+                        <li><a href="#">Security Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">How to Use Resources</a></li>
+                        <li><a href="#">Parent Guidelines</a></li>
+                        <li><a href="#">Teacher Support</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Research & Data</a></li>
+                        <li><a href="#">Impact Stories</a></li>
+                        <li><a href="#">Join Our Team</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Reading Times Education & Careers (RETEC). All rights reserved. | Empowering Ghanaian students with direction and initiative.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading states to download buttons
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    const originalText = this.textContent;
+                    this.textContent = 'Coming Soon...';
+                    this.style.opacity = '0.7';
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.opacity = '1';
+                    }, 2000);
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animations to cards
+        document.querySelectorAll('.feature-card, .category-card, .stat-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
